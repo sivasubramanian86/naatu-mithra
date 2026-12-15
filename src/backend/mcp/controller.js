@@ -20,8 +20,8 @@ const controller = {
             console.log("Initializing Safety Check...");
             // Initialize genAI here to ensure it uses the current env var
             const localGenAI = new GoogleGenerativeAI(process.env.GEMINI_API_KEY);
-            // Switched to gemini-pro (stable 1.0) as 1.5 models return 404 on v1 API
-            const safetyModel = localGenAI.getGenerativeModel({ model: "gemini-pro" });
+            // Switched to gemini-3.8-flash-001 (stable 1.0) as 1.5 models return 404 on v1 API
+            const safetyModel = localGenAI.getGenerativeModel({ model: "gemini-3.8-flash-001" });
 
             const contentToCheck = context.text || context.meaning || context.local_dish || context.dish || 'general content';
             console.log(`Safety checking content: ${contentToCheck}`);
